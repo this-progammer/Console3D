@@ -244,5 +244,10 @@ int main() {
     ViewportAdd_Camera( viewport, camera );
     DrawAxis( XY );
     DrawAxis( YZ );
+    plane_t* p = Alloc_Plane();
+    PlaneMake_Points( p, 1, 1, 1 );
+    PlaneMake_Winding( p );
+    Draw_Plane( p );
+    PrintPlane( p );
     return 0;
 }
