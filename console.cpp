@@ -251,3 +251,37 @@ int main() {
     PrintPlane( p );
     return 0;
 }
+
+/*    OUTPUT :
+    Viewport X : 0
+    Viewport Y : 0
+    Viewport W : 450
+    Viewport H : 450
+    |
+    |
+    |
+    |
+    |
+    |
+    |
+    |
+    _________________
+    /
+    /
+    /
+    /
+    /
+    /
+    /
+    /
+    /
+    []
+    []
+    []
+    |
+    |
+    |
+    Plane : ( 1 1 1  )  ( 1 1 1  )  ( 0 0 0  )  ( -1 -1 -1  ) 
+    
+    [Execution complete with exit code 0]
+*/
