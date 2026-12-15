@@ -37,7 +37,17 @@ plane_t* Alloc_Plane() {
     return p;
 }
 
+// 
+// wind to planes together
 void Make_Face(plane_t* p1, plane_t* p2){
+}
+
+void Plane_Flip( plane_t* p ) {
+    for( int i = 0; i < 3; i++ ) {
+        p->va[i] = -p->va[i];
+        p->vb[i] = -p->vb[i];
+        p->vc[i] = -p->vc[i];
+    }
 }
 
 void PrintPlane( plane_t* p ) {
@@ -52,17 +62,19 @@ void PlaneMake_Points(plane_t* p, int px, int py, int pz) {
 
 void PlaneMake_Winding(plane_t* p) {
     for( int i = 0; i < 3; i++ ) {
-        p->va[i] = 1.0f;
-        p->vb[i] = 0.0f;
-        p->vc[i] = -1.0f;
+        p->va[i] = 1.0f; p->vb[i] = 0.0f; p->vc[i] = -1.0f;
     }
+}
+
+void Draw_Plane( plane_t* p ) {
+    
 }
 
 int main() {
     plane_t* p = Alloc_Plane();
     PlaneMake_Points(p, 9, 2, 5);
+    Plane_Flip( p );
     PlaneMake_Winding( p );
     PrintPlane( p );
     return 0;
 }
-
