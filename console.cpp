@@ -31,10 +31,19 @@ typedef struct plane_s {
     vec3_t vb;
     vec3_t vc;
 }plane_t;
+
+void Free_Plane( plane_t* p ) {
+    free( p );
+}
+
 /*Alloc_Plane()*/
 plane_t* Alloc_Plane() {
     plane_t* p = (plane_t*)malloc(sizeof(*p));
     return p;
+}
+
+void DrawChar(const char* c) {
+    std::cout << c << std::endl;
 }
 
 // 
@@ -66,15 +75,49 @@ void PlaneMake_Winding(plane_t* p) {
     }
 }
 
+void Draw_Lines( plane_t* p ) {
+    const char* edge = "|";
+    if( p == NULL ) {
+        Free_Plane( p );
+        return;
+    }
+  for( int d = 0; d < 3; d++ ) {
+    for( int i = 0; i < p->va[d]; i++ ){
+        DrawChar( edge );
+        for( int j = 0; j < p->vb[d]; j++ ) {
+            DrawChar( edge );
+            for( int k = 0; k < p->vc[d]; k++ ) {
+                DrawChar( edge );
+            }
+        }
+    }
+  }
+}
+
+void Draw_Point( int point ) {
+    const char* pnt = "[]";
+    if(!point) {
+        return;
+    }
+    for( int i = 0; i < point; i++ ) {
+        DrawChar( pnt );
+    }
+}
+
 void Draw_Plane( plane_t* p ) {
-    
+    Draw_Point( p->pnts[0] );
+    Draw_Point( p->pnts[1] );
+    Draw_Point( p->pnts[2] );
+    Draw_Lines( p );
 }
 
 int main() {
     plane_t* p = Alloc_Plane();
-    PlaneMake_Points(p, 9, 2, 5);
+    PlaneMake_Points( p, 1, 1, 1 );
     Plane_Flip( p );
     PlaneMake_Winding( p );
     PrintPlane( p );
+    Draw_Plane( p );
     return 0;
 }
+
