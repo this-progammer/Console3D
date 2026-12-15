@@ -41,20 +41,27 @@ void Make_Face(plane_t* p1, plane_t* p2){
 }
 
 void PrintPlane( plane_t* p ) {
-    for( int j = 0; j < 3; j++ ) {
-        p->pnts[0] = 1; 
-        p->pnts[1] = 2; 
-        p->pnts[2] = 3;
-        p->va[0] = 1.0f; p->va[1] = 0.0f; p->va[2] = 0.0f;
-        p->vb[j] = ( 0.0f, 1.0f, 0.0f );
-        p->vc[j] = ( 0.0f, 0.0f, 1.0f );
-    }
-  std::cout << "Plane :" << " ( " << p->pnts[0] << " " << p->pnts[1] << " " << p->pnts[2] << " " << " ) " << " ( " << p->va[0] << " " << p->va[1] << " " << p->va[2] << " " << " ) " << " ( " << p->vb[0] << " " << p->vb[1] << " " << p->vc[2] << " " << " ) " << " ( " << p->vc[0] << " " << p->vc[1] << " " << p->vc[2] << " " << " ) " << std::endl;
+  std::cout << "Plane :" << " ( " << p->pnts[0] << " " << p->pnts[1] << " " << p->pnts[2] << " " << " ) " << " ( " << p->va[0] << " " << p->va[1] << " " << p->va[2] << " " << " ) " << " ( " << p->vb[0] << " " << p->vb[1] << " " << p->vb[2] << " " << " ) " << " ( " << p->vc[0] << " " << p->vc[1] << " " << p->vc[2] << " " << " ) " << std::endl;
 }
 
+void PlaneMake_Points(plane_t* p, int px, int py, int pz) {
+    for( int i = 0; i < 3; i++ ) {
+        p->pnts[0] = px; p->pnts[1] = py; p->pnts[2] = pz;
+    }
+}
+
+void PlaneMake_Winding(plane_t* p) {
+    for( int i = 0; i < 3; i++ ) {
+        p->va[i] = 1.0f;
+        p->vb[i] = 0.0f;
+        p->vc[i] = -1.0f;
+    }
+}
 
 int main() {
     plane_t* p = Alloc_Plane();
+    PlaneMake_Points(p, 9, 2, 5);
+    PlaneMake_Winding( p );
     PrintPlane( p );
     return 0;
 }
