@@ -13,8 +13,14 @@ typedef float vec3_t[3];
 typedef struct camera_s {
     camera_s** next;
 }camera_t;
-/*Alloc_Camera()*/
-camera_t* Alloc_Camera();
+
+camera_t* Alloc_Camera() {
+    camera_t* c = (camera_t*)malloc(sizeof(*c));
+    return c;
+}
+void Free_Camera( camera_t* camera ) {
+    free( camera );
+}
 
 
 typedef struct viewport_s {
@@ -24,19 +30,44 @@ typedef struct viewport_s {
     int w;
     int h;
 }viewport_t;
-/*Alloc_Viewport()*/
-viewport_t* Alloc_Viewport();
+
+viewport_t* Alloc_Viewport() {
+    viewport_t* v = (viewport_t*)malloc(sizeof(*v));
+    return v;
+}
+
+void Free_Viewport( viewport_t* v ) {
+    free( v );
+}
 
 void Viewport_Resize( viewport_t* v, int nW, int nH ) {
-    
+    v->w = nW;
+    v->h = nH;
 }
 
 void Create_Viewport( viewport_t* v, int x, int y, int w, int h ) {
-    
+    v = Alloc_Viewport();
+    x = ( y + ( w - h) );
+    y = ( x + ( h - w) );
+    w = ( h + ( x - y ) );
+    h = ( w + ( y - x ) );
+    v->x = x;
+    v->y = y;
+    v->w = w;
+    v->h = h;
+    std::cout << "Viewport X : " << v->x << std::endl;
+    std::cout << "Viewport Y : " << v->y << std::endl;
+    std::cout << "Viewport W : " << v->w << std::endl;
+    std::cout << "Viewport H : " << v->h << std::endl;
+    Free_Viewport( v );
 }
 
 void ViewportAdd_Camera( viewport_t* v, camera_t* camera ) {
-    
+    camera = Alloc_Camera();
+    v->pCamera = camera ;
+    if(!camera) {
+        Free_Camera( camera );
+    }
 }
 
 
@@ -127,11 +158,10 @@ void Draw_Plane( plane_t* p ) {
 }
 
 int main() {
-    plane_t* p = Alloc_Plane();
-    PlaneMake_Points( p, 1, 1, 1 );
-    Plane_Flip( p );
-    PlaneMake_Winding( p );
-    PrintPlane( p );
-    Draw_Plane( p );
+    viewport_t* viewport = Alloc_Viewport();
+    camera_t* camera = Alloc_Camera();
+    Create_Viewport( viewport, 0, 0, 450, 450 );
+    ViewportAdd_Camera( viewport, camera );
     return 0;
 }
+
