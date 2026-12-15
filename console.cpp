@@ -6,9 +6,53 @@
 #define PLANE_SELECT 1
 
 //
+// Axis
+#define XY 1
+#define XZ 2
+#define YZ 3
+
+//
 // redefs
 typedef float vec3_t[3];
 
+
+int GetXY() {
+    return XY;
+}
+
+int GetXZ() {
+    return XZ;
+}
+
+int GetYZ() {
+    return YZ;
+}
+
+void DrawXY() {
+    vec3_t xy =  { 1.0f, 0.0f, 0.0f };
+        for( int i = 0; i < 3; i++ ) {
+            float f = ( ( xy[i] ) * 2.0f / 0.5f );
+        }
+    char p[1] = { '.' };
+}
+
+void DrawXZ() {
+}
+
+void DrawYZ() {
+}
+
+void DrawAxis(int nAxis){
+    if( nAxis == XY ) {
+        DrawXY();
+    }
+    if( nAxis == XZ ) {
+        DrawXZ();
+    }
+    if( nAxis == YZ ) {
+        DrawYZ();
+    }
+}
 
 typedef struct camera_s {
     camera_s** next;
