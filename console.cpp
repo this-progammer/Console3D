@@ -10,7 +10,6 @@
 typedef float vec3_t[3];
 
 
-
 typedef struct camera_s {
     camera_s** next;
 }camera_t;
@@ -20,9 +19,25 @@ camera_t* Alloc_Camera();
 
 typedef struct viewport_s {
     camera_t* pCamera;
+    int x;
+    int y;
+    int w;
+    int h;
 }viewport_t;
 /*Alloc_Viewport()*/
 viewport_t* Alloc_Viewport();
+
+void Viewport_Resize( viewport_t* v, int nW, int nH ) {
+    
+}
+
+void Create_Viewport( viewport_t* v, int x, int y, int w, int h ) {
+    
+}
+
+void ViewportAdd_Camera( viewport_t* v, camera_t* camera ) {
+    
+}
 
 
 typedef struct plane_s {
@@ -120,4 +135,3 @@ int main() {
     Draw_Plane( p );
     return 0;
 }
-
