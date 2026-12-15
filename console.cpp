@@ -33,13 +33,49 @@ void DrawXY() {
         for( int i = 0; i < 3; i++ ) {
             float f = ( ( xy[i] ) * 2.0f / 0.5f );
         }
-    char p[1] = { '.' };
+    char x[9*2] = { "_________________" };
+    char y[9*2] = {
+        "|\n"
+        "|\n"
+        "|\n"
+        "|\n"
+        "|\n"
+        "|\n"
+        "|\n"
+        "|"
+    };
+    for( int j = 0; j < 3; j++) {
+        for( int i = 0; i < xy[j]; i++ ) {
+            std::cout << y << std::endl;
+            std::cout << x << std::endl;
+        }   
+    }
 }
 
 void DrawXZ() {
 }
 
-void DrawYZ() {
+void DrawZ() {
+    vec3_t z = { 0.0f, 0.0f, 1.0f };
+        for( int i = 0; i < 3; i++ ) {
+            float f = ( ( z[i] ) * 2.0f + 1.0f / -0.5f );
+        }
+    char c[9*2] = {
+        "/\n"
+        "/\n"
+        "/\n"
+        "/\n"
+        "/\n"
+        "/\n"
+        "/\n"
+        "/\n"
+        "/"
+    };
+    for( int k = 0; k < 3; k++ ) {
+        for( int j = 0; j < z[k]; j++ ) {
+            std::cout << c << std::endl;
+        }
+    }
 }
 
 void DrawAxis(int nAxis){
@@ -50,7 +86,7 @@ void DrawAxis(int nAxis){
         DrawXZ();
     }
     if( nAxis == YZ ) {
-        DrawYZ();
+        DrawZ();
     }
 }
 
@@ -206,5 +242,7 @@ int main() {
     camera_t* camera = Alloc_Camera();
     Create_Viewport( viewport, 0, 0, 450, 450 );
     ViewportAdd_Camera( viewport, camera );
+    DrawAxis( XY );
+    DrawAxis( YZ );
     return 0;
 }
