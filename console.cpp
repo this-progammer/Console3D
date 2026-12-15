@@ -164,4 +164,3 @@ int main() {
     ViewportAdd_Camera( viewport, camera );
     return 0;
 }
-
