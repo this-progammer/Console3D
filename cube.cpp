@@ -64,3 +64,30 @@ int main() {
     Print_Cube( c );
     return 0;
 }
+/*
+OUTPUT: 
+
+Cube Points : 0
+Cube Points : 0
+Cube Points : -1118302240
+Cube Points : 32764
+Cube Points : 0
+Cube Points : 0
+Cube Points : 33
+Cube Points : 0
+Cube Edges : -1117868032
+Cube Edges : 32764
+Cube Edges : 16
+Cube Edges : 0
+Cube Edges : 395049983
+Cube Edges : 0
+Cube Edges : 6
+Cube Edges : 0
+Cube Edges : 4096
+Cube Edges : 0
+Cube Edges : 17
+Cube Edges : 0
+/tmp/main
+
+[Execution complete with exit code 0]
+*/
