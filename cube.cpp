@@ -25,13 +25,11 @@ void Free_Cube( cube_t* c ) {
 const char* g_cPoint = "[]";
 
 void Create_Cube(cube_t* c, const char* name) {
-    c = Alloc_Cube();
     c->name = name;
     for( int i = 0; i < 8; i++ ) {
         for( int j = 0; j < c->points[i]; j++ ) {
             c->points[0] = 0; c->points[1] = 1; c->points[2] = 0;
-            c->points[2] = -1; c->points[3] = 0; c->points[4] = 1;
-            c->points[5] = -0; c->points[6] = 1; c->points[7] = -1;
+            c->points[3] = -1; c->points[4] = 0; c->points[5] = 1; c->points[6] = -0; c->points[7] = 1; 
         }
     }
     for( int k = 0; k < 12; k++ ) {
@@ -42,7 +40,6 @@ void Create_Cube(cube_t* c, const char* name) {
             c->edges[9] = 9; c->edges[10] = 10; c->edges[11] = 11;
         }
     }
-    //Free_Cube( c );
 }
 
 void Print_Cube( cube_t* c ) {
@@ -59,9 +56,10 @@ void Draw(cube_t* c) {
 }
 
 int main() {
-    cube_t* c;
+    cube_t* c = Alloc_Cube();
     Create_Cube( c, "cube_dummy");
     Print_Cube( c );
+    Free_Cube( c );
     return 0;
 }
 /*
